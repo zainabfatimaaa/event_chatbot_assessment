@@ -1,0 +1,104 @@
+/* ─── FAB ─── */
+.chat-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--clr-brand) 0%, #4547ff 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px var(--clr-brand-glow), 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s,
+              width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  cursor: pointer;
+  overflow: visible;
+}
+.chat-fab:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 28px var(--clr-brand-glow), 0 3px 8px rgba(0,0,0,0.2);
+}
+.chat-fab--open {
+  width: 52px;
+  height: 52px;
+  bottom: calc(88vh - 52px + 24px);
+  max-bottom: calc(720px - 52px + 24px);
+  border-radius: 50%;
+}
+
+/* Pulse ring animation */
+.chat-fab::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-brand-glow);
+  animation: fab-pulse 2.5s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes fab-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.chat-fab__icon {
+  font-size: 26px;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Pending indicator dot */
+.chat-fab__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--clr-pending);
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  font-size: 0;
+  animation: fab-badge-pulse 1.5s ease infinite;
+}
+@keyframes fab-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Label tooltip */
+.chat-fab__label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--clr-text);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  box-shadow: var(--shadow-md);
+}
+.chat-fab__label::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: var(--clr-text);
+}
+.chat-fab:hover .chat-fab__label {
+  opacity: 1;
+}
